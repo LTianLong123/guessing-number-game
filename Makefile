@@ -1,14 +1,17 @@
 CC = gcc
 CFLAGS = -std=c17 -Wall -Wextra -g
 TARGET = guessing-number
-SRCS = main.c
+SRCS_ZH = main.c
+SRCS_EN = main-en.c
 
-.PHONY: all clean
+.PHONY: zh-ver en-ver clean
 
-all: $(TARGET)
+zh-ver:
+	$(CC) $(CFLAGS) $(SRCS_ZH) -o $(TARGET)
 
-$(TARGET): $(SRCS)
-	$(CC) $(CFLAGS) $(SRCS) -o $@
+en-ver:
+	$(CC) $(CFLAGS) $(SRCS_EN) -o $(TARGET)
 
 clean:
 	rm -f $(TARGET)
+
