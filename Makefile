@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -std=c17 -Wall -Wextra -g
+CFLAGS = -std=c17 -Wall -Wextra -O2 -g
 TARGET = guessing-number
 SRCS_ZH = main.c
 SRCS_EN = main-en.c
