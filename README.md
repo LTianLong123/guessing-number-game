@@ -2,7 +2,7 @@
 
 [Chinese Language version](./README-zh.md)
 
-A personal simple C language practise work written in Chinese.
+A personal simple C language practise work using Chinese.
 
 ## Way to use
 
