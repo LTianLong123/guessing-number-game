@@ -11,6 +11,9 @@
 最后提供退出选项，可选择继续游戏或退出游戏
 */
 
+void GameProcess(int input_num, int rand_num, int last_changes);
+void PrintExitInfo(int exit_code);
+
 int main(void) {
 	// 游戏程序循环参数
 	int exit_code = 0;
@@ -46,45 +49,58 @@ int main(void) {
 			int input_num	 = 0;
 
 			/* 猜数字过程循环 */
-			do {
-				// 输入数字
-				printf("请输入你的数字: ");
-				scanf("%d", &input_num);
+			GameProcess(input_num, rand_num, last_changes);
 
-				// 判断是否正确
-				if (input_num > rand_num) {
-					printf("大了\n");
-					last_changes -= 1;
-					printf("还有 %d 次机会\n", last_changes);
-					continue;
-				} else if (input_num < rand_num) {
-					printf("小了\n");
-					last_changes -= 1;
-					printf("还有 %d 次机会\n", last_changes);
-					continue;
-				} else {
-					printf("答对了!\n");
-					break;
-				}
-			} while (last_changes > 0);
-
-			// 剩余次数为0，输出正确数字
-			if (last_changes == 0) {
-				printf("游戏结束。随机数为 %d\n", rand_num);
-			}
-
+			// 分隔符
 			printf("=========================\n");
 
-			// 判断是否退出游戏
+			// 选择是否退出游戏
 			printf("是否退出？(YES=1,NO=0): ");
 			scanf("%d", &exit_code);
-			if (exit_code == 1) {
-				printf("=========================\n");
-				printf("已退出游戏，感谢游玩。\n");
-			}
+
+			/* 输出退出信息 */
+			PrintExitInfo(exit_code);
 		};
 	} while (exit_code == 0);
 
 	// 默认返回
 	return 0;
+}
+
+/* 猜数字过程循环 */
+void GameProcess(int input_num, int rand_num, int last_changes) {
+	do {
+		// 输入数字
+		printf("请输入你的数字: ");
+		scanf("%d", &input_num);
+
+		// 判断是否正确
+		if (input_num > rand_num) {
+			printf("大了\n");
+			last_changes -= 1;
+			printf("(还有 %d 次机会)\n", last_changes);
+			continue;
+		} else if (input_num < rand_num) {
+			printf("小了\n");
+			last_changes -= 1;
+			printf("(还有 %d 次机会)\n", last_changes);
+			continue;
+		} else {
+			printf("答对了!\n");
+			break;
+		}
+	} while (last_changes > 0);
+
+	// 剩余次数为0，输出正确数字
+	if (last_changes == 0) {
+		printf("游戏结束。随机数为 %d\n", rand_num);
+	}
+}
+
+/* 输出退出信息 */
+void PrintExitInfo(int exit_code) {
+	if (exit_code == 1) {
+		printf("=========================\n");
+		printf("已退出游戏，感谢游玩。\n");
+	}
 }
