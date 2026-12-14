@@ -6,6 +6,20 @@ A personal simple C language practise work.
 
 ## Way to use
 
+### Build aependencies
+
+**Debian / Ubuntu**
+
+```sh
+sudo apt install build-essential
+```
+
+**Arch Linux**
+
+```sh
+sudo pacman -S base-devel
+```
+
 ### Compiling
 
 In Chinese version:

@@ -6,6 +6,19 @@
 
 ## 使用方式
 
+### 构建依赖
+
+**Debian / Ubuntu**
+
+```sh
+sudo apt install build-essential
+```
+
+**Arch Linux**
+
+```sh
+sudo pacman -S base-devel
+```
 ### 编译
 
 中文版本：
